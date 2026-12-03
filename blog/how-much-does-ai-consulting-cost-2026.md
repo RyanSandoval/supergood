@@ -3,8 +3,8 @@ title: "How Much Does AI Consulting Cost in 2026? (Real Numbers)"
 description: "Independent AI consultants charge $150-$350/hour. Agent builds run $15K-$500K+. Here's the real 2026 pricing breakdown, sourced and broken down by tier."
 canonical: https://supergood.solutions/blog/how-much-does-ai-consulting-cost-2026/
 published: 2026-07-11
-last-updated: 2026-07-11
-updated: 2026-07-11
+last-updated: 2026-12-03
+updated: 2026-12-03
 ---
 
 ![How Much Does AI Consulting Cost in 2026? (Real Numbers) — a cash register receipt printing a long roll on a consultant's briefcase, green receipt paper.](/blog/how-much-does-ai-consulting-cost-2026/hero.webp)
@@ -18,6 +18,8 @@ Published July 11, 2026 — 7 min read · By [Ryan Sandoval](/about/)
 **TL;DR:** Independent AI consultants charge $150-$350/hour. Custom AI agent builds run $15,000-$75,000 for mid-market scope and $75,000-$500,000+ for enterprise-grade systems. AI readiness assessments run $15,000-$75,000 independently and $100,000-$500,000+ through Big Four firms. Most of that cost is systems integration and compliance work, not the AI model. Supergood publishes its own rates: a free fit check, a $1,000 Quick Scan, builds from $4,000 per workflow, and Run from $900 per month.
 
 Every "how much does AI consulting cost" search turns up the same non-answer: "it depends." True, but useless. Here's what it actually depends on, with real ranges attached to each variable, so you can tell whether a quote you're looking at is reasonable before you sign anything.
+
+If you run a small owner-run business, you don't need a $15,000 build. Start with the [$500 Sidekick Session](https://supergood.solutions/pricing/#session).
 
 ## Independent consultant rates
 

@@ -37,6 +37,7 @@ Executive Order 14434, signed 2026-09-29 and published at 91 FR 63129, directs U
 - [AI Agent Consulting](https://supergood.solutions/ai-agent-consulting/): Production AI agent architecture, evals, guardrails, and deployment. The flagship service.
 - [AI Automation Consulting](https://supergood.solutions/ai-automation-consulting/): Workflow automation for owner-run service businesses using tools they already own.
 - [AI Automation for LA Bars and Event Services](https://supergood.solutions/ai-automation-la-bars-event-services/): Workflow automation for Los Angeles bars, mobile bartending companies and event service businesses.
+- [AI Help for a Small Business in Los Angeles](https://supergood.solutions/ai-help-los-angeles/): AI help for owner-run service businesses in Los Angeles with 1 to 20 people. Sidekick Session is $500. Setup Sprint from $2,500. Sidekick Monthly from $900 per month.
 - [AI Readiness Assessment](https://supergood.solutions/ai-readiness-assessment/): $1,000 Quick Scan, credited toward a build if you sign within 14 days, to find where AI pays off before building anything.
 - [AI Agent Governance](https://supergood.solutions/ai-agent-governance/): Guardrails, observability, and incident runbooks so production agents don't become the incident.
 
