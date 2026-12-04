@@ -151,6 +151,95 @@ footer a:hover { color: var(--text-2); }
   .hero-cta { flex-direction: column; }
   .btn { width: 100%; justify-content: center; }
 }
+
+/* Phone header: logo row, then Services / Pricing / Blog / Get in touch.
+   Row 2 is taken out of flow so hiding it does not move page content.
+   The negative margin cancels the logo row's in-flow height, which replaced
+   the fixed header, so each page's existing top padding still lands content
+   in the same place. Desktop rules above are unchanged. */
+@media (max-width: 480px) {
+  nav#nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 12px 0 10px;
+    background: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  nav#nav .container {
+    align-items: center;
+  }
+  nav#nav .wordmark {
+    font-size: 1.125rem;
+    line-height: 1;
+    height: 1.125rem;
+  }
+  nav#nav .nav-links,
+  nav#nav .container > div {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    width: auto;
+    margin: 0;
+    padding: 2px 24px 12px;
+    box-sizing: border-box;
+    background: var(--bg);
+    max-height: 56px;
+    overflow: hidden;
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: max-height 0.28s ease, transform 0.28s ease, padding 0.28s ease, opacity 0.2s ease, visibility 0s linear 0s;
+  }
+  nav#nav .nav-links a.nav-link,
+  nav#nav .container > div > a:not(.cta-nav) {
+    font-size: 0.8125rem !important;
+    line-height: 1.2;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+  nav#nav .nav-links a.nav-link:first-child { display: inline; }
+  nav#nav a.cta-nav {
+    white-space: nowrap;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    padding: 7px 10px;
+    flex: 0 0 auto;
+  }
+  nav#nav.nav-sub-hidden .nav-links,
+  nav#nav.nav-sub-hidden .container > div {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: max-height 0.28s ease, transform 0.28s ease, padding 0.28s ease, opacity 0.2s ease, visibility 0s linear 0.28s;
+  }
+  nav#nav.scrolled { border-bottom-color: transparent; }
+  nav#nav.scrolled.nav-sub-hidden { border-bottom-color: var(--border); }
+  nav#nav.scrolled:not(.nav-sub-hidden) .nav-links,
+  nav#nav.scrolled:not(.nav-sub-hidden) .container > div { border-bottom: 1px solid var(--border); }
+  .hero, .intake-head { margin-top: calc(-1 * (12px + 10px + 1.125rem + 1px)); }
+  body { overflow-x: clip; }
+}
+@media (max-width: 480px) and (prefers-reduced-motion: reduce) {
+  nav#nav .nav-links,
+  nav#nav .container > div,
+  nav#nav.nav-sub-hidden .nav-links,
+  nav#nav.nav-sub-hidden .container > div {
+    transition: none;
+  }
+}
 </style>
 <!-- ga4:start -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JLBDSQ3B4P"></script>
@@ -355,9 +444,46 @@ const obs = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
 }, { threshold: 0.15 });
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
 window.addEventListener('scroll', () => {
   document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
 });
+(function () {
+  var nav = document.getElementById('nav');
+  if (!nav || !window.matchMedia) return;
+  var mq = window.matchMedia('(max-width: 480px)');
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  var threshold = 8;
+  function update() {
+    ticking = false;
+    if (!mq.matches) {
+      nav.classList.remove('nav-sub-hidden');
+      lastY = window.scrollY || 0;
+      return;
+    }
+    var y = window.scrollY || 0;
+    var dy = y - lastY;
+    if (y <= threshold) {
+      nav.classList.remove('nav-sub-hidden');
+      lastY = y > 0 ? y : 0;
+    } else if (dy > threshold) {
+      nav.classList.add('nav-sub-hidden');
+      lastY = y;
+    } else if (dy < -threshold) {
+      nav.classList.remove('nav-sub-hidden');
+      lastY = y;
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  if (mq.addEventListener) mq.addEventListener('change', update);
+})();
+
 </script>
 
 <script src="/assets/analytics.js" defer></script>
