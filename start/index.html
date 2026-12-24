@@ -335,6 +335,17 @@ section h2 {
   margin-top: 12px; text-align: center;
 }
 .alt-path a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.skip-form {
+  font-size: 0.875rem; color: var(--text-2); line-height: 1.6;
+  margin-top: 20px; text-align: center;
+}
+.skip-form a {
+  color: var(--green); text-decoration: underline; text-underline-offset: 3px;
+}
+.skip-form a:hover { color: var(--text); }
+.skip-form a:focus-visible {
+  outline: 2px solid var(--green); outline-offset: 2px;
+}
 
 /* Status panels */
 .panel {
@@ -619,6 +630,8 @@ footer a:hover { color: var(--text-2); }
           <p id="success-body">Your note is in and Ryan reads these himself. Expect a reply within one business day with a straight answer on fit, which service it maps to, and what it would take.</p>
           <p class="detail">Check spam if nothing shows up by tomorrow.</p>
         </div>
+
+        <p class="skip-form">Prefer to skip the form? <a href="https://calendar.app.google/BkcFDB21jWhMwCiq7" target="_blank" rel="noopener noreferrer">Book a 20-minute call directly</a>.</p>
       </div>
 
       <aside class="intake-aside" aria-labelledby="aside-heading">
